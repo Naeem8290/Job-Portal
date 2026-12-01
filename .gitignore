@@ -1,0 +1,16 @@
+node_modules/
+dist/
+build/
+.tmp/
+tmp/
+.env
+.env.local
+*.log
+.DS_Store
+backend/tmp/
+backend/build/
+frontend/dist/
+coverage/
+.idea/
+.vscode/
+*.swp
