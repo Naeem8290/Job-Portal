@@ -98,19 +98,20 @@ const recentlyViewed = computed(() =>
 .listing-card {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
-  padding: 1.15rem 1.25rem;
+  gap: 0.75rem;
+  padding: 1.25rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
   box-shadow: var(--shadow-sm);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    border-color 150ms var(--ease-out),
+    background-color 150ms var(--ease-out);
 }
 
 .listing-card:hover,
 .listing-card:focus-within {
-  border-color: color-mix(in srgb, var(--color-teal) 45%, var(--color-border));
-  box-shadow: var(--shadow-md);
+  border-color: var(--color-border-strong);
 }
 
 .listing-card__head {
@@ -127,15 +128,16 @@ const recentlyViewed = computed(() =>
 }
 
 .logo {
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 2.5rem;
+  height: 2.5rem;
   border-radius: var(--radius-md);
-  background: color-mix(in srgb, var(--color-teal) 12%, #fff);
-  color: var(--color-teal-dark);
+  background: var(--color-surface-raised);
+  color: var(--color-heading);
   display: grid;
   place-items: center;
-  font-weight: 700;
-  font-size: 0.85rem;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: var(--text-xs);
   flex-shrink: 0;
   overflow: hidden;
   border: 1px solid var(--color-border);
@@ -152,9 +154,9 @@ const recentlyViewed = computed(() =>
 }
 
 h3 {
-  margin: 0 0 0.2rem;
-  font-size: var(--text-lg);
-  font-weight: 600;
+  margin: 0 0 0.25rem;
+  font-size: var(--text-base);
+  font-weight: 500;
   letter-spacing: var(--tracking-tight);
   line-height: var(--leading-snug);
 }
@@ -166,29 +168,29 @@ h3 a {
 
 h3 a:hover,
 h3 a:focus-visible {
-  color: var(--color-teal);
+  color: var(--color-teal-dark);
   outline: none;
 }
 
 .company {
   margin: 0;
-  color: var(--color-muted);
-  font-size: 0.9rem;
+  color: var(--color-secondary);
+  font-size: var(--text-sm);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.5rem;
 }
 
 .verified-flag {
-  padding: 0.1rem 0.45rem;
-  border-radius: 999px;
-  background: #d1fae5;
-  color: #065f46;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  padding: 0.125rem 0.45rem;
+  border-radius: var(--radius-sm);
+  background: rgb(22 163 74 / 10%);
+  color: #15803d;
+  border: 1px solid rgb(22 163 74 / 20%);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  line-height: 1.3;
 }
 
 .listing-card__actions {
@@ -199,14 +201,14 @@ h3 a:focus-visible {
 }
 
 .recent-flag {
-  padding: 0.15rem 0.55rem;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--color-navy) 8%, #fff);
-  color: var(--color-navy);
-  border: 1px solid color-mix(in srgb, var(--color-navy) 18%, var(--color-border));
-  font-size: 0.72rem;
-  font-weight: 650;
-  letter-spacing: 0.01em;
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-raised);
+  color: var(--color-secondary);
+  border: 1px solid var(--color-border);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  line-height: 1.35;
   white-space: nowrap;
 }
 
@@ -216,27 +218,27 @@ h3 a:focus-visible {
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.5rem;
 }
 
 .chips li {
-  padding: 0.2rem 0.55rem;
-  border-radius: 999px;
-  background: var(--color-bg-accent);
-  color: var(--color-navy);
-  font-size: 0.78rem;
-  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-raised);
+  color: var(--color-secondary);
+  font-size: var(--text-xs);
+  font-weight: 500;
 }
 
 .chip-type {
-  background: color-mix(in srgb, var(--color-teal) 16%, #fff) !important;
+  background: rgb(13 148 136 / 10%) !important;
   color: var(--color-teal-dark) !important;
 }
 
 .desc {
   margin: 0;
-  color: var(--color-text);
-  font-size: 0.92rem;
+  color: var(--color-secondary);
+  font-size: var(--text-sm);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -250,16 +252,18 @@ h3 a:focus-visible {
   align-items: center;
   flex-wrap: wrap;
   margin-top: auto;
-  padding-top: 0.25rem;
-  border-top: 1px solid color-mix(in srgb, var(--color-border) 70%, transparent);
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-border);
 }
 
 .dates {
   margin: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem 0.85rem;
-  font-size: 0.8rem;
+  gap: 0.5rem 1rem;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-xs);
   color: var(--color-muted);
 }
 

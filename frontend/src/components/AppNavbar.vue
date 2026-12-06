@@ -228,9 +228,9 @@ onUnmounted(() => {
           aria-label="Search jobs"
           title="Search jobs"
         >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" />
-            <path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.5" />
+            <path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
           </svg>
         </RouterLink>
 
@@ -255,7 +255,9 @@ onUnmounted(() => {
                 size="sm"
               />
               <span class="account-name">{{ displayName }}</span>
-              <span class="account-caret" aria-hidden="true">▾</span>
+              <svg class="account-caret" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
             </button>
             <div v-if="menuOpen" class="account-dropdown" role="menu">
               <RouterLink
@@ -342,17 +344,21 @@ onUnmounted(() => {
   justify-content: center;
   width: 2.25rem;
   height: 2.25rem;
-  border-radius: 0.65rem;
-  color: #243b53;
+  border-radius: var(--radius-md);
+  color: var(--color-secondary);
   text-decoration: none;
   border: 1px solid transparent;
+  transition:
+    background-color 150ms var(--ease-out),
+    border-color 150ms var(--ease-out),
+    color 150ms var(--ease-out);
 }
 
 .nav-search:hover,
 .nav-search:focus-visible {
-  color: #0f766e;
-  border-color: #d9e2ec;
-  background: #f7fafc;
+  color: var(--color-teal-dark);
+  border-color: var(--color-border-strong);
+  background: var(--color-surface-raised);
   outline: none;
 }
 
@@ -410,15 +416,27 @@ onUnmounted(() => {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.25rem 0.4rem 0.25rem 0.25rem;
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
+  padding: 0.25rem 0.5rem 0.25rem 0.25rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
   background: var(--color-surface);
   color: var(--color-heading);
   cursor: pointer;
   font: inherit;
   font-weight: 500;
   font-size: 0.875rem;
+  transition:
+    background-color 150ms var(--ease-out),
+    border-color 150ms var(--ease-out);
+}
+
+.account-trigger:hover {
+  background: var(--color-surface-raised);
+}
+
+.account-trigger:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
 }
 
 .account-name {
@@ -430,9 +448,7 @@ onUnmounted(() => {
 
 .account-caret {
   color: var(--color-muted);
-  font-size: 0.7rem;
-  line-height: 1;
-  margin-right: 0.15rem;
+  flex-shrink: 0;
 }
 
 .account-dropdown {
@@ -474,10 +490,10 @@ onUnmounted(() => {
 }
 
 .account-logout {
-  margin-top: 0.2rem;
+  margin-top: 0.25rem;
   border-top: 1px solid var(--color-border);
   border-radius: 0 0 var(--radius-sm) var(--radius-sm);
-  color: #842029;
+  color: var(--color-negative);
 }
 
 .nav-burger {

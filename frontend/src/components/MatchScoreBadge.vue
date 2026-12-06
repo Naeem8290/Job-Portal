@@ -33,13 +33,18 @@ watch(
 
 <style scoped>
 .match-badge {
-  padding: 0.15rem 0.55rem;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--color-teal) 14%, #fff);
-  color: var(--color-teal-dark, #0f766e);
-  border: 1px solid color-mix(in srgb, var(--color-teal) 28%, var(--color-border));
-  font-size: 0.72rem;
-  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--radius-sm);
+  background: rgb(13 148 136 / 10%);
+  color: var(--color-teal-dark);
+  border: 1px solid rgb(13 148 136 / 22%);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  line-height: 1.35;
   white-space: nowrap;
 }
 </style>

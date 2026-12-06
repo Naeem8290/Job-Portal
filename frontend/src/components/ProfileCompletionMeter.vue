@@ -21,8 +21,8 @@ const percent = computed(() => props.completion?.percent ?? 0)
   <section class="meter card" aria-labelledby="profile-completion-heading">
     <div class="meter__head">
       <div>
-        <h2 id="profile-completion-heading">Profile completion</h2>
-        <p class="sub">Stronger profiles get more recruiter attention.</p>
+        <h2 id="profile-completion-heading">Profile readiness</h2>
+        <p class="sub">Complete sections to surface stronger role matches</p>
       </div>
       <p v-if="!loading && completion" class="percent" aria-live="polite">{{ percent }}%</p>
     </div>
@@ -70,7 +70,7 @@ const percent = computed(() => props.completion?.percent ?? 0)
 
 <style scoped>
 .meter {
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
 }
 
 .meter__head {
@@ -82,43 +82,47 @@ const percent = computed(() => props.completion?.percent ?? 0)
 
 h2 {
   margin: 0 0 0.25rem;
-  font-size: 1.15rem;
+  font-size: 1.125rem;
+  font-weight: 500;
 }
 
 .sub {
   margin: 0;
-  color: var(--color-muted);
-  font-size: 0.9rem;
+  color: var(--color-secondary);
+  font-size: var(--text-sm);
 }
 
 .percent {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: var(--text-2xl);
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: var(--tracking-tight);
   color: var(--color-teal-dark);
   line-height: 1;
 }
 
 .bar {
-  margin-top: 0.85rem;
-  height: 0.65rem;
-  border-radius: 999px;
-  background: #e2e8f0;
+  margin-top: 1rem;
+  height: 0.5rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-raised);
   overflow: hidden;
 }
 
 .bar__fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--color-teal), #1488a8);
+  background: var(--color-teal);
   border-radius: inherit;
-  transition: width 0.25s ease;
+  transition: width 300ms var(--ease-out);
 }
 
 .counts {
   margin: 0.5rem 0 0;
-  font-size: 0.85rem;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-xs);
   color: var(--color-muted);
 }
 
@@ -127,7 +131,7 @@ h2 {
   margin: 1rem 0 0;
   padding: 0;
   display: grid;
-  gap: 0.6rem;
+  gap: 0.5rem;
 }
 
 .gaps li {
@@ -135,41 +139,46 @@ h2 {
   justify-content: space-between;
   gap: 0.75rem;
   align-items: center;
-  padding: 0.65rem 0.75rem;
+  padding: 0.75rem 1rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  background: #fff;
+  background: var(--color-bg);
 }
 
 .gaps strong {
   display: block;
   color: var(--color-heading);
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
+  font-weight: 500;
 }
 
 .gaps span {
   display: block;
-  color: var(--color-muted);
-  font-size: 0.8rem;
-  margin-top: 0.15rem;
+  color: var(--color-secondary);
+  font-size: var(--text-xs);
+  margin-top: 0.25rem;
 }
 
 .done {
-  margin: 0.85rem 0 0;
-  color: var(--color-teal-dark);
-  font-weight: 600;
-  font-size: 0.9rem;
+  margin: 0.75rem 0 0;
+  color: var(--color-positive);
+  font-weight: 500;
+  font-size: var(--text-sm);
 }
 
 .done-list {
-  margin-top: 0.85rem;
-  font-size: 0.85rem;
+  margin-top: 0.75rem;
+  font-size: var(--text-xs);
   color: var(--color-muted);
 }
 
+.done-list summary {
+  cursor: pointer;
+}
+
 .done-list ul {
-  margin: 0.4rem 0 0;
-  padding-left: 1.1rem;
+  margin: 0.5rem 0 0;
+  padding-left: 1rem;
 }
 
 .error-banner {

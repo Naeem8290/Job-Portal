@@ -20,31 +20,36 @@ const tone = computed(() => {
 .badge {
   display: inline-flex;
   align-items: center;
-  padding: 0.15rem 0.55rem;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 600;
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  line-height: 1.35;
   text-transform: capitalize;
-  letter-spacing: 0.02em;
+  border: 1px solid transparent;
 }
 
 .badge--success {
-  background: #d1fae5;
-  color: #065f46;
+  background: rgb(22 163 74 / 10%);
+  color: #15803d;
+  border-color: rgb(22 163 74 / 20%);
 }
 
 .badge--warning {
-  background: #fef3c7;
-  color: #92400e;
+  background: rgb(217 119 6 / 10%);
+  color: #b45309;
+  border-color: rgb(217 119 6 / 20%);
 }
 
 .badge--danger {
-  background: #fee2e2;
-  color: #991b1b;
+  background: rgb(220 38 38 / 10%);
+  color: #b91c1c;
+  border-color: rgb(220 38 38 / 20%);
 }
 
 .badge--neutral {
-  background: #e2e8f0;
-  color: #334155;
+  background: var(--color-surface-raised);
+  color: var(--color-secondary);
+  border-color: var(--color-border);
 }
 </style>
